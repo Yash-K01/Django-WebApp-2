@@ -1,0 +1,77 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Payment</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Booking Summary</h5>
+                            <p><strong>Bus:</strong> {{ booking.schedule.bus.bus_name }} ({{ booking.schedule.bus.bus_number }})</p>
+                            <p><strong>Route:</strong> {{ booking.source }} to {{ booking.destination }}</p>
+                            <p><strong>Date:</strong> {{ booking.journey_date }}</p>
+                            <p><strong>Seats:</strong> {{ booking.seats }}</p>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <h5>Total Amount</h5>
+                            <p class="display-6">₹{{ booking.total_amount }}</p>
+                        </div>
+                    </div>
+                    
+                    <form id="payment-form" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+                        <input type="hidden" name="razorpay_order_id" value="{{ razorpay_order_id }}">
+                        <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+                        
+                        <button type="button" id="rzp-button" class="btn btn-primary btn-lg w-100">Pay ₹{{ booking.total_amount }}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const options = {
+            "key": "{{ razorpay_key_id }}",
+            "amount": "{{ amount }}", 
+            "currency": "INR",
+            "name": "Sakshi Travels",
+            "description": "Bus Ticket Booking",
+            "image": "{% static 'ticket/images/logo.png' %}",
+            "order_id": "{{ razorpay_order_id }}",
+            "handler": function (response){
+                document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+                document.getElementById('razorpay_signature').value = response.razorpay_signature;
+                document.getElementById('payment-form').submit();
+            },
+            "prefill": {
+                "name": "{{ request.user.get_full_name }}",
+                "email": "{{ request.user.email }}",
+                "contact": "{{ request.user.profile.mobile_no }}"
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        };
+        
+        const rzpButton = document.getElementById('rzp-button');
+        rzpButton.onclick = function(e){
+            const rzp = new Razorpay(options);
+            rzp.open();
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

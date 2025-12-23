@@ -1,0 +1,90 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">My Tickets</h2>
+    
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Bus</th>
+                    <th>Route</th>
+                    <th>Date</th>
+                    <th>Seats</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.schedule.bus.bus_name }} ({{ booking.schedule.bus.bus_number }})</td>
+                    <td>{{ booking.source }} to {{ booking.destination }}</td>
+                    <td>{{ booking.journey_date }}</td>
+                    <td>{{ booking.seats }}</td>
+                    <td>₹{{ booking.total_amount }}</td>
+                    <td>
+                        {% if booking.status == 'confirmed' %}
+                        <span class="badge bg-success">Confirmed</span>
+                        {% elif booking.status == 'cancelled' %}
+                        <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                        <span class="badge bg-secondary">{{ booking.status|title }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'ticket_view' booking.id %}" class="btn btn-sm btn-outline-primary" title="View Ticket">
+                            <i class="fas fa-ticket-alt"></i>
+                        </a>
+                        {% if booking.status == 'confirmed' and booking.journey_date >= today %}
+                        <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal{{ booking.id }}" title="Cancel Ticket">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        {% endif %}
+                    </td>
+                </tr>
+                
+                <!-- Cancel Confirmation Modal -->
+                <div class="modal fade" id="cancelModal{{ booking.id }}" tabindex="-1" aria-labelledby="cancelModalLabel{{ booking.id }}" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="cancelModalLabel{{ booking.id }}">Cancel Ticket</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to cancel this ticket?</p>
+                                <p><strong>Bus:</strong> {{ booking.schedule.bus.bus_name }} ({{ booking.schedule.bus.bus_number }})</p>
+                                <p><strong>Route:</strong> {{ booking.source }} to {{ booking.destination }}</p>
+                                <p><strong>Date:</strong> {{ booking.journey_date }}</p>
+                                <div class="alert alert-warning mt-3">
+                                    <i class="fas fa-exclamation-triangle"></i> Once cancelled, you cannot reschedule this ticket. Your money will be refunded shortly.
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <form method="post" action="{% url 'cancel_ticket' booking.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger">Confirm Cancellation</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        You don't have any tickets yet. <a href="{% url 'routes' %}" class="alert-link">Book your first ticket now!</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

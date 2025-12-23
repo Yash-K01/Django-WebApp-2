@@ -1,0 +1,101 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Select Your Seats ({{ passengers }} passenger{% if passengers > 1 %}s{% endif %})</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>{{ schedule.bus.bus_name }} ({{ schedule.bus.bus_number }})</h5>
+                            <p><strong>Route:</strong> {{ source }} to {{ destination }}</p>
+                            <p><strong>Date:</strong> {{ journey_date }}</p>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <h5>Total Amount: ₹{{ total_amount }}</h5>
+                        </div>
+                    </div>
+                    
+                    <form method="post" id="seat-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="passengers" value="{{ passengers }}">
+                        <input type="hidden" name="source" value="{{ source }}">
+                        <input type="hidden" name="destination" value="{{ destination }}">
+                        <input type="hidden" name="journey_date" value="{{ journey_date }}">
+                        <input type="hidden" name="total_amount" value="{{ total_amount }}">
+                        
+                        <div class="bus-layout">
+                            <div class="driver-seat">Driver</div>
+                            
+                            {% for seat in seats %}
+                            <div class="seat {% if seat in booked_seats %}booked{% endif %}" 
+                                 data-seat="{{ seat }}"
+                                 id="seat-{{ seat }}">
+                                <input type="checkbox" name="seats" value="{{ seat }}" 
+                                       {% if seat in booked_seats %}disabled{% endif %} 
+                                       style="display: none;">
+                                <label for="seat-{{ seat }}">{{ seat }}</label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary me-2">Available</span>
+                                    <span class="badge bg-success me-2">Selected</span>
+                                    <span class="badge bg-dark">Booked</span>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="submit-btn" disabled>
+                                    Proceed to Payment (0/{{ passengers }} selected)
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const maxSeats = {{ passengers }};
+    let selectedSeats = 0;
+    const submitBtn = document.getElementById('submit-btn');
+    
+    document.querySelectorAll('.seat:not(.booked):not(.driver-seat)').forEach(seat => {
+        seat.addEventListener('click', function() {
+            const checkbox = this.querySelector('input[type="checkbox"]');
+            
+            if (checkbox.checked) {
+                // Deselect seat
+                checkbox.checked = false;
+                this.classList.remove('selected');
+                selectedSeats--;
+            } else {
+                if (selectedSeats < maxSeats) {
+                    // Select seat
+                    checkbox.checked = true;
+                    this.classList.add('selected');
+                    selectedSeats++;
+                } else {
+                    alert(`You can only select ${maxSeats} seat(s) for ${maxSeats} passenger(s).`);
+                }
+            }
+            
+            // Update submit button
+            submitBtn.textContent = `Proceed to Payment (${selectedSeats}/${maxSeats} selected)`;
+            submitBtn.disabled = selectedSeats !== maxSeats;
+        });
+    });
+});
+</script>
+{% endblock %}

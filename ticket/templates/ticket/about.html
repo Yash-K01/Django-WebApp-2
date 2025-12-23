@@ -1,0 +1,79 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero" style="background-image: linear-gradient(rgba(52, 152, 219, 0.9), rgba(41, 128, 185, 0.8)), url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1368&q=80');">
+    <div class="hero-content">
+        <h2>About Sakshi Travels</h2>
+        <p>Your trusted travel partner across Maharashtra</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-6">
+            <h2 class="mb-4">Our Story</h2>
+            <p>Sakshi Travels was founded in 2010 with a vision to provide safe, comfortable and affordable bus travel across Maharashtra. What started as a small fleet of 5 buses has now grown to over 100 buses serving routes across the state.</p>
+            <p>We take pride in our punctuality, cleanliness and customer service. Our drivers and staff are trained to ensure you have a pleasant journey every time you travel with us.</p>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our Buses" class="img-fluid rounded shadow">
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Fleet</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1368&q=80" class="card-img-top" alt="Standard Bus">
+                    <div class="card-body">
+                        <h5 class="card-title">Standard Buses</h5>
+                        <p class="card-text">Our standard buses offer comfortable seating with push-back chairs, ample legroom and basic amenities for short to medium distance travel.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Sleeper Bus">
+                    <div class="card-body">
+                        <h5 class="card-title">Sleeper Buses</h5>
+                        <p class="card-text">For overnight journeys, our sleeper buses provide berths with clean bedding, individual reading lights and privacy curtains.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Luxury Bus">
+                    <div class="card-body">
+                        <h5 class="card-title">Luxury Buses</h5>
+                        <p class="card-text">Our premium luxury buses feature wide reclining seats, onboard entertainment, Wi-Fi and complimentary snacks for a first-class experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-6 order-lg-2">
+            <h2 class="mb-4">Our Mission</h2>
+            <p>At Sakshi Travels, our mission is to connect Maharashtra through reliable and comfortable bus transportation while providing exceptional customer service.</p>
+            <p>We are committed to:</p>
+            <ul>
+                <li>Safety as our top priority</li>
+                <li>Punctuality and reliability</li>
+                <li>Affordable pricing for all</li>
+                <li>Clean and well-maintained buses</li>
+                <li>Friendly and professional staff</li>
+            </ul>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+            <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1368&q=80" alt="Our Mission" class="img-fluid rounded shadow">
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sakshi Travels Ticket - {{ booking.id }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+        .ticket-container {
+            border: 2px solid #000;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 10px;
+        }
+        .ticket-header h2 {
+            color: #0066cc;
+            margin: 0;
+        }
+        .ticket-body {
+            display: flex;
+            justify-content: space-between;
+        }
+        .ticket-details {
+            width: 65%;
+        }
+        .ticket-qr {
+            width: 30%;
+            text-align: center;
+        }
+        .ticket-info {
+            margin-bottom: 15px;
+        }
+        .ticket-info h4 {
+            margin-bottom: 5px;
+            color: #0066cc;
+            border-bottom: 1px solid #ddd;
+        }
+        .ticket-footer {
+            margin-top: 20px;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 6px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket-container">
+        <div class="ticket-header">
+            <h2>Sakshi Travels</h2>
+            <p>E-Ticket | Booking ID: {{ booking.id }}</p>
+        </div>
+        
+        <div class="ticket-body">
+            <div class="ticket-details">
+                <div class="ticket-info">
+                    <h4>Journey Details</h4>
+                    <p><strong>Route:</strong> {{ booking.source }} to {{ booking.destination }}</p>
+                    <p><strong>Date:</strong> {{ booking.journey_date }}</p>
+                    <p><strong>Departure:</strong> {{ booking.schedule.departure_time|time }}</p>
+                    <p><strong>Arrival:</strong> {{ booking.schedule.arrival_time|time }}</p>
+                </div>
+                
+                <div class="ticket-info">
+                    <h4>Bus Details</h4>
+                    <p><strong>Bus Name:</strong> {{ booking.schedule.bus.bus_name }}</p>
+                    <p><strong>Bus Number:</strong> {{ booking.schedule.bus.bus_number }}</p>
+                    <p><strong>Seats:</strong> {{ booking.seats }}</p>
+                </div>
+                
+                <div class="ticket-info">
+                    <h4>Passenger Details</h4>
+                    <p><strong>Name:</strong> {{ booking.user.get_full_name }}</p>
+                    <p><strong>Mobile:</strong> {{ booking.user.profile.mobile_no }}</p>
+                </div>
+                
+                <div class="ticket-info">
+                    <h4>Fare Details</h4>
+                    <p><strong>Distance:</strong> {{ booking.distance }} km</p>
+                    <p><strong>Fare:</strong> ₹2 per km</p>
+                    <p><strong>Total Amount:</strong> ₹{{ booking.total_amount }}</p>
+                    <p><strong>Status:</strong> <span class="badge">{{ booking.status|title }}</span></p>
+                </div>
+            </div>
+            
+            <div class="ticket-qr">
+                <img src="{{ qr_code_path }}" alt="QR Code" width="150">
+                <p>Scan this QR code at boarding</p>
+            </div>
+        </div>
+        
+        <div class="ticket-footer">
+            <p>Please arrive at least 30 minutes before departure. Have a safe journey!</p>
+        </div>
+    </div>
+</body>
+</html>

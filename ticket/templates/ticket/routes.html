@@ -1,0 +1,145 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>Search Bus Routes</h3>
+        </div>
+        <div class="card-body">
+            <form id="searchForm" method="post">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Bus Type</label>
+                        <select class="form-select" id="busType" name="bus_type" required>
+                            <option value="">Select Bus Type</option>
+                            <option value="AC">AC Bus</option>
+                            <option value="Non-AC">Non-AC Bus</option>
+                            <option value="Local">Local Bus</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">From</label>
+                        <select class="form-select" id="source" name="source" required>
+                            <option value="">Select Source</option>
+                            {% for source in sources %}
+                                <option value="{{ source }}">{{ source }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">To</label>
+                        <select class="form-select" id="destination" name="destination" required disabled>
+                            <option value="">Select Destination</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Passengers</label>
+                        <select class="form-select" id="passengers" name="passengers" required>
+                            {% for i in "12345" %}
+                                <option value="{{ i }}">{{ i }} Passenger{% if i != '1' %}s{% endif %}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-12 mt-3">
+                        <button type="submit" class="btn btn-primary w-100">Search Buses</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if schedules %}
+    <div class="mt-4">
+        <h4>Available {{ bus_type }} Buses from {{ source }} to {{ destination }}</h4>
+        
+        {% for item in schedules %}
+        <div class="card mb-3 {% if bus_type == 'AC' %}border-primary{% elif bus_type == 'Non-AC' %}border-warning{% else %}border-info{% endif %}">
+            <div class="card-header {% if bus_type == 'AC' %}bg-primary text-white{% elif bus_type == 'Non-AC' %}bg-warning text-dark{% else %}bg-info text-white{% endif %}">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <i class="fas fa-bus"></i> {{ item.schedule.bus.bus_name }} ({{ item.schedule.bus.bus_number }})
+                    </div>
+                    <div>
+                        <span class="badge bg-light text-dark">Capacity: {{ item.schedule.bus.capacity }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <p><strong>Departure:</strong> {{ item.schedule.departure_time|time }}</p>
+                        <p><strong>Arrival:</strong> {{ item.schedule.arrival_time|time }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p><strong>Route:</strong> {{ source }} → {{ destination }}</p>
+                        <p><strong>Distance:</strong> {{ item.schedule.route.distance }} km</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p><strong>Stops:</strong></p>
+                        <ul class="list-unstyled">
+                            {% for stop in item.stops %}
+                                <li>{{ stop }}</li>
+                            {% empty %}
+                                <li>Direct (No stops)</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <p class="h4">₹{{ item.total_amount }}</p>
+                        <p class="text-muted">{{ passengers }} Passenger{% if passengers > 1 %}s{% endif %}</p>
+                        <a href="{% url 'seat_selection' item.schedule.id %}?passengers={{ passengers }}&source={{ source }}&destination={{ destination }}&journey_date={{ journey_date }}" 
+                           class="btn {% if bus_type == 'AC' %}btn-primary{% elif bus_type == 'Non-AC' %}btn-warning{% else %}btn-info{% endif %}">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Set minimum date to today
+    $('#date').attr('min', new Date().toISOString().split('T')[0]);
+    
+    // Enable destination dropdown when source is selected
+    $('#source').change(function() {
+        var source = $(this).val();
+        var $destination = $('#destination');
+        
+        if (source) {
+            $destination.prop('disabled', false);
+            $destination.html('<option value="">Loading...</option>');
+            
+            // Fetch destinations via AJAX
+            $.getJSON("{% url 'get_destinations' %}", {source: source}, function(data) {
+                $destination.empty().append('<option value="">Select Destination</option>');
+                $.each(data, function(i, item) {
+                    $destination.append($('<option>', {
+                        value: item,
+                        text: item
+                    }));
+                });
+            }).fail(function() {
+                $destination.html('<option value="">Error loading destinations</option>');
+            });
+        } else {
+            $destination.prop('disabled', true).html('<option value="">Select Destination</option>');
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero" style="background-image: linear-gradient(rgba(52, 152, 219, 0.9), rgba(41, 128, 185, 0.8)), url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1368&q=80');">
+    <div class="hero-content">
+        <h2>Contact Us</h2>
+        <p>We're here to help with any questions or concerns</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-6">
+            <h2 class="mb-4">Get in Touch</h2>
+            <p>Have questions about our services, routes or bookings? Our customer support team is available 24/7 to assist you.</p>
+            
+            <div class="contact-info mt-5">
+                <div class="d-flex align-items-start mb-4">
+                    <div class="me-3">
+                        <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Head Office</h5>
+                        <p>123 Bus Terminal Road, Pune, Maharashtra - 411001</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-start mb-4">
+                    <div class="me-3">
+                        <i class="fas fa-phone-alt fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Phone</h5>
+                        <p>+91 9876543210 (Customer Care)<br>+91 9876543211 (Booking Support)</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-start mb-4">
+                    <div class="me-3">
+                        <i class="fas fa-envelope fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Email</h5>
+                        <p>info@sakshitravels.com<br>support@sakshitravels.com</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-start">
+                    <div class="me-3">
+                        <i class="fas fa-clock fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Working Hours</h5>
+                        <p>Customer Support: 24/7<br>Office Hours: 8:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Send us a Message</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Offices</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-city fa-3x text-primary mb-3"></i>
+                        <h5>Pune</h5>
+                        <p>123 Bus Terminal Road<br>Pune, Maharashtra - 411001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 9876543210</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-city fa-3x text-primary mb-3"></i>
+                        <h5>Mumbai</h5>
+                        <p>456 Transport Nagar<br>Mumbai, Maharashtra - 400001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 9876543211</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-city fa-3x text-primary mb-3"></i>
+                        <h5>Nashik</h5>
+                        <p>789 Travel Plaza<br>Nashik, Maharashtra - 422001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 9876543212</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

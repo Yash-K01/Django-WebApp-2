@@ -1,0 +1,64 @@
+{% extends 'ticket/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="ticket-container">
+        <div class="ticket-header">
+            <h2>Sakshi Travels</h2>
+            <p>E-Ticket | Booking ID: {{ booking.id }}</p>
+        </div>
+        
+        <div class="ticket-body">
+            <div class="ticket-details">
+                <div class="ticket-info">
+                    <h4>Journey Details</h4>
+                    <p><strong>Route:</strong> {{ booking.source }} to {{ booking.destination }}</p>
+                    <p><strong>Date:</strong> {{ booking.journey_date }}</p>
+                    <p><strong>Departure:</strong> {{ booking.schedule.departure_time|time }}</p>
+                    <p><strong>Arrival:</strong> {{ booking.schedule.arrival_time|time }}</p>
+                </div>
+                
+                <div class="ticket-info">
+                    <h4>Bus Details</h4>
+                    <p><strong>Bus Name:</strong> {{ booking.schedule.bus.bus_name }}</p>
+                    <p><strong>Bus Number:</strong> {{ booking.schedule.bus.bus_number }}</p>
+                    <p><strong>Seats:</strong> {{ booking.seats }}</p>
+                </div>
+                
+                <div class="ticket-info">
+                    <h4>Passenger Details</h4>
+                    <p><strong>Name:</strong> {{ booking.user.get_full_name }}</p>
+                    <p><strong>Mobile:</strong> {{ booking.user.profile.mobile_no }}</p>
+                </div>
+                
+                <div class="ticket-info">
+                    <h4>Fare Details</h4>
+                    <p><strong>Distance:</strong> {{ booking.distance }} km</p>
+                    <p><strong>Fare:</strong> ₹2 per km</p>
+                    <p><strong>Total Amount:</strong> ₹{{ booking.total_amount }}</p>
+                    <p><strong>Status:</strong> <span class="badge bg-success">{{ booking.status|title }}</span></p>
+                </div>
+            </div>
+            
+            <div class="ticket-qr">
+                <img src="{{ booking.qr_code.url }}" alt="QR Code" class="img-fluid">
+                <p>Scan this QR code at boarding</p>
+                <button id="download-ticket" onclick="window.location.href='?download=pdf'" class="btn btn-primary mt-2">
+                    <i class="fas fa-download"></i> Download Ticket
+                </button>
+            </div>
+        </div>
+        
+        <div class="ticket-footer">
+            <p>Please arrive at least 30 minutes before departure. Have a safe journey!</p>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{% url 'my_tickets' %}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left"></i> Back to My Tickets
+        </a>
+    </div>
+</div>
+{% endblock %}
